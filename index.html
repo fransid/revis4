@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Remue-méninges : La Versification</title>
+    <style>
+        body { background-color: #fce4ec; font-family: 'Segoe UI', sans-serif; color: #4a148c; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        header { text-align: center; margin-bottom: 30px; }
+        header img { max-width: 150px; }
+        .question { margin-bottom: 20px; padding: 15px; border: 1px solid #880e4f; border-radius: 8px; }
+        .correct { color: green; font-weight: bold; }
+        .incorrect { color: red; font-weight: bold; }
+        button { background-color: #880e4f; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+        button:hover { background-color: #ad1457; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="Logo2.jpg" alt="Logo Fransid">
+        <h1>Remue-méninges : La Versification</h1>
+        <p>Exercice préparé par <strong>Sid KHALIFA</strong></p>
+    </header>
+
+    <div id="quiz"></div>
+    <button onclick="verifier()">Valider mes réponses</button>
+    <button onclick="afficherCorrection()">Voir le corrigé avec explications</button>
+    <div id="resultat"></div>
+</div>
+
+<script>
+    const questions = [
+        {q: "Comment appelle-t-on un vers de 12 syllabes ?", r: "Alexandrin"},
+        {q: "Quel nom donne-t-on au regroupement de plusieurs vers ?", r: "Strophe"},
+        {q: "Comment appelle-t-on la répétition d'un son en fin de vers ?", r: "Rime"},
+        {q: "Un vers de 10 syllabes est un...", r: "Décasyllabe"},
+        {q: "Un vers de 8 syllabes est un...", r: "Octosyllabe"},
+        {q: "Une strophe de 3 vers est un...", r: "Tercet"},
+        {q: "Une strophe de 4 vers est un...", r: "Quatrain"},
+        {q: "Comment appelle-t-on le 'e' muet en fin de mot devant une voyelle ?", r: "Élision"},
+        {q: "Le rejet consiste à placer un mot bref au début du vers...", r: "Suivant"},
+        {q: "La diérèse consiste à prononcer deux voyelles en...", r: "Deux syllabes"},
+        {q: "Comment appelle-t-on une rime qui ne se termine pas par un son identique ?", r: "Assonance"},
+        {q: "Quelle est la nature du 'e' final d'un vers ?", r: "Muet"},
+        {q: "Comment appelle-t-on la coupe principale dans un alexandrin ?", r: "Césure"},
+        {q: "Un poème sans rimes est un poème...", r: "En vers libres"},
+        {q: "La répétition d'une même consonne s'appelle...", r: "Allitération"},
+        {q: "La répétition d'une même voyelle s'appelle...", r: "Assonance"},
+        {q: "Le mot 'vers' vient du latin 'versus' qui signifie...", r: "Sillon"},
+        {q: "Une strophe de deux vers est un...", r: "Distique"},
+        {q: "Comment appelle-t-on le fait de faire déborder une phrase sur le vers suivant ?", r: "Enjambement"},
+        {q: "Le sonnet est composé de deux quatrains et deux...", r: "Tercets"}
+    ];
+
+    const quizDiv = document.getElementById('quiz');
+    questions.forEach((item, index) => {
+        quizDiv.innerHTML += `<div class='question'>${index+1}. ${item.q} <br><input type='text' id='q${index}'></div>`;
+    });
+
+    function verifier() {
+        questions.forEach((item, index) => {
+            let input = document.getElementById('q' + index);
+            if(input.value.toLowerCase() === item.r.toLowerCase()) {
+                input.style.color = "green";
+            } else {
+                input.style.color = "red";
+            }
+        });
+    }
+
+    function afficherCorrection() {
+        let corr = "<h3>Corrigé :</h3><ul>";
+        questions.forEach(item => {
+            corr += `<li>${item.q} -> <strong>${item.r}</strong></li>`;
+        });
+        document.getElementById('resultat').innerHTML = corr + "</ul>";
+    }
+</script>
+
+</body>
+</html>
